@@ -52,10 +52,10 @@ h1,h2,h3{font-family:var(--head);font-weight:800;margin:0}
 .row-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}
 .more{font-weight:800}
 .gcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media (max-width:1080px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{aspect-ratio:4/3}}
-.gcard{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:22px;border:2px solid var(--line);border-radius:22px;text-decoration:none;transition:transform .15s}
+@media (max-width:1080px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{aspect-ratio:auto;min-height:340px}.gicon{width:120px}}
+.gcard{display:flex;flex-direction:column;justify-content:space-between;gap:12px;aspect-ratio:3/4;padding:22px;border:2px solid var(--line);border-radius:22px;text-decoration:none;transition:transform .15s}
 .gcard:hover{transform:translateY(-4px);color:inherit}
-.gicon{align-self:center;width:44%;height:auto;aspect-ratio:1;border:3px solid #4A1942;border-radius:24%;box-shadow:5px 5px 0 #4A1942;transform:rotate(-5deg)}
+.gicon{align-self:center;width:clamp(64px,40%,150px);flex:0 0 auto;margin:8px 0;height:auto;aspect-ratio:1;border:3px solid #4A1942;border-radius:24%;box-shadow:5px 5px 0 #4A1942;transform:rotate(-5deg)}
 .chip{align-self:flex-start;padding:4px 10px;border-radius:8px;font-weight:800;font-size:12px;text-transform:uppercase}
 .gkind{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
 .gname{display:block;margin-top:6px;font:800 26px/1.05 var(--head)}
@@ -91,7 +91,8 @@ h1,h2,h3{font-family:var(--head);font-weight:800;margin:0}
 .growlist{display:grid;gap:28px;padding-top:24px}
 .grow{display:flex;flex-wrap:wrap;background:var(--surf);border:1.5px solid var(--line);border-radius:28px;overflow:hidden}
 .grow-art{flex:1 1 400px;min-height:300px;display:flex}
-.grow-art img{width:100%;height:100%;object-fit:contain;background:#FDF1EC}
+.grow-art img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;background:#FDF1EC}
+.fillimg{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .grow-text{flex:1 1 460px;padding:40px}
 .grow-text h2{margin-top:16px;font-size:clamp(30px,3.5vw,40px);line-height:1.05;letter-spacing:-1px}
 .grow-text p{margin:12px 0 0;font-size:18px;color:var(--muted)}
@@ -201,5 +202,6 @@ p.side{font-weight:600}
   .gcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .gcard{aspect-ratio:auto;min-height:200px;padding:14px}
   .gname{font-size:18px}.gkind{font-size:11px}
+  .gcard{min-height:230px}.gicon{width:72px;margin:4px 0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
