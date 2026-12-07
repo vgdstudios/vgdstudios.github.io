@@ -178,7 +178,8 @@ p.side{font-weight:600}
 .foot-cols div{display:grid;gap:8px;align-content:start}
 .foot-cols strong{font:800 13px var(--head);letter-spacing:1px;color:var(--lime);text-transform:uppercase}
 .foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:20px 24px 32px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.foot-legal .legal{flex-basis:100%;font-size:13px}
+.sbw{font-family:var(--head);font-weight:800;color:#4A1942;letter-spacing:-.5px}
+.sbw span{display:inline-block;margin-left:3px;padding:1px 8px 3px;background:#D4136F;color:#fff;border-radius:8px;transform:rotate(-5deg)}
 
 /* phones */
 @media (max-width:760px){
