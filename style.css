@@ -55,6 +55,7 @@ h1,h2,h3{font-family:var(--head);font-weight:800;margin:0}
 @media (max-width:1080px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{aspect-ratio:4/3}}
 .gcard{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:22px;border:2px solid var(--line);border-radius:22px;text-decoration:none;transition:transform .15s}
 .gcard:hover{transform:translateY(-4px);color:inherit}
+.gicon{align-self:center;width:44%;height:auto;aspect-ratio:1;border:3px solid #4A1942;border-radius:24%;box-shadow:5px 5px 0 #4A1942;transform:rotate(-5deg)}
 .chip{align-self:flex-start;padding:4px 10px;border-radius:8px;font-weight:800;font-size:12px;text-transform:uppercase}
 .gkind{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
 .gname{display:block;margin-top:6px;font:800 26px/1.05 var(--head)}
