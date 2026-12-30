@@ -55,3 +55,31 @@
     if (sent) sent.hidden = false;
   }
 })();
+
+// Sound button on videos that have sound: they start silent (browsers require it), a tap turns sound on.
+(function () {
+  var btns = document.querySelectorAll('.soundbtn');
+  if (!btns.length) return;
+  function set(b, on) {
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    b.querySelector('.sb-txt').textContent = on ? 'Sound on' : 'Tap for sound';
+  }
+  btns.forEach(function (b) {
+    var v = b.parentNode.querySelector('video');
+    if (!v) return;
+    set(b, false);
+    b.addEventListener('click', function () {
+      var turnOn = v.muted;
+      btns.forEach(function (o) { var ov = o.parentNode.querySelector('video'); if (ov && o !== b) { ov.muted = true; set(o, false); } });
+      v.muted = !turnOn;
+      if (turnOn) { v.volume = 1; v.play(); }
+      set(b, turnOn);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (!e.isIntersecting && !v.muted) { v.muted = true; set(b, false); } });
+      }, { threshold: 0.15 }).observe(v);
+    }
+  });
+})();

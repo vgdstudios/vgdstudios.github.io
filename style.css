@@ -312,3 +312,16 @@ img.dicon{flex:0 0 auto;width:clamp(92px,54%,150px);height:auto;aspect-ratio:1/1
 .spot-art video.fillimg{object-position:50% 50%;display:block}
 @media (max-width:760px){.media.cgv{aspect-ratio:3/4}.spot-art{min-height:420px}}
 @media (min-width:761px){.media.cgv{flex:1 1 100%;order:2}}
+/* sound button on videos (30 Dec) */
+.media,.spot-art{position:relative}
+.soundbtn{position:absolute;right:14px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:2px solid var(--bg);border-radius:999px;background:var(--lime);color:var(--bg);font:800 15px 'Manrope',sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .15s}
+.soundbtn:hover{transform:scale(1.05)}.soundbtn:active{transform:scale(.95)}
+.soundbtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.soundbtn svg{width:22px;height:22px;flex:0 0 auto}
+.soundbtn .sb-on{display:none}
+.soundbtn[aria-pressed="true"]{background:var(--bg);color:var(--lime);border-color:var(--lime)}
+.soundbtn[aria-pressed="true"] .sb-on{display:block}.soundbtn[aria-pressed="true"] .sb-off{display:none}
+.soundbtn[aria-pressed="false"]{animation:sbpulse 2.4s ease-in-out infinite}
+@keyframes sbpulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 0 rgba(198,244,50,.6)}50%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 10px rgba(198,244,50,0)}}
+@media (prefers-reduced-motion:reduce){.soundbtn{animation:none!important}}
+@media (max-width:760px){.soundbtn{right:10px;bottom:10px;font-size:14px;padding:9px 14px 9px 10px}}
