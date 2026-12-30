@@ -304,3 +304,6 @@ body{background-image:radial-gradient(rgba(244,241,255,.06) 1.4px,transparent 1.
 @media (prefers-reduced-motion:reduce){.pagehead::before,.pagehead::after{animation:none}main > section + section,.grow{animation:none!important}}
 html,body{overflow-x:clip}
 @media (max-width:760px){.wall{width:120%;right:-40%;opacity:.8}.dshade{background:linear-gradient(90deg,rgba(14,11,26,.9) 0%,rgba(14,11,26,.72) 60%,rgba(14,11,26,.45) 100%)}}
+/* keep card icons square (30 Dec) */
+img.dicon{flex:0 0 auto;width:clamp(92px,54%,150px);height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+.dstar{flex:0 0 auto}
