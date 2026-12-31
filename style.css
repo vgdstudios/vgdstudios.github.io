@@ -325,3 +325,10 @@ img.dicon{flex:0 0 auto;width:clamp(92px,54%,150px);height:auto;aspect-ratio:1/1
 @keyframes sbpulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 0 rgba(198,244,50,.6)}50%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 10px rgba(198,244,50,0)}}
 @media (prefers-reduced-motion:reduce){.soundbtn{animation:none!important}}
 @media (max-width:760px){.soundbtn{right:10px;bottom:10px;font-size:14px;padding:9px 14px 9px 10px}}
+/* language switch on the Clapboard General page (31 Dec) */
+.backrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.langsw{display:inline-flex;gap:4px;padding:4px;background:var(--surf);border:1.5px solid var(--line);border-radius:999px}
+.langsw button{min-width:44px;min-height:36px;padding:6px 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:800 14px 'Manrope',sans-serif;cursor:pointer}
+.langsw button[aria-pressed="true"]{background:var(--lime);color:var(--bg)}
+html[lang="de"] .tagline,html[lang="pt-BR"] .tagline{font-size:clamp(19px,4.9vw,24px)}
+html[lang="de"] .val h3,html[lang="de"] .caps,html[lang="de"] .band h2{overflow-wrap:break-word;hyphens:auto}

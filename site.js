@@ -62,8 +62,8 @@
   if (!btns.length) return;
   function set(b, on) {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-    b.querySelector('.sb-txt').textContent = on ? 'Sound on' : 'Tap for sound';
+    b.setAttribute('aria-label', on ? (b.dataset.offLabel || 'Turn sound off') : (b.dataset.onLabel || 'Turn sound on'));
+    b.querySelector('.sb-txt').textContent = on ? (b.dataset.onText || 'Sound on') : (b.dataset.offText || 'Tap for sound');
   }
   btns.forEach(function (b) {
     var v = b.parentNode.querySelector('video');
